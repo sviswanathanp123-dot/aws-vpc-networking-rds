@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AWS VPC Networking & RDS Architecture | Swathilakshmi V</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #232f3e; }
+    header { background: #232f3e; color: white; padding: 30px 20px; text-align: center; }
+    header span { color: #ff9900; }
+    .container { max-width: 820px; margin: 25px auto; padding: 0 15px; }
+    .card { background: white; padding: 22px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+    h2 { color: #ff9900; margin-top: 0; }
+    .arch-box { border: 2px dashed #232f3e; padding: 15px; border-radius: 8px; background: #fafbfc; text-align: center; }
+    .tier { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; margin-top: 15px; }
+    .subnet { flex: 1; min-width: 240px; padding: 15px; border-radius: 8px; }
+    .public { background: #e8f5e9; border: 2px solid #2e7d32; }
+    .private { background: #e3f2fd; border: 2px solid #1565c0; }
+    .node { background: white; padding: 10px; margin: 8px 0; border-radius: 6px; font-weight: bold; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AWS <span>VPC Networking & RDS</span> Architecture</h1>
+    <p>Designed by <b>Swathilakshmi V</b> | Codomax AWS Cloud & DevOps Internship (Module 04)</p>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h2>2-Tier VPC & RDS Application Architecture</h2>
+      <div class="arch-box">
+        <div class="node">🌐 Internet Users &rarr; Internet Gateway (IGW) &rarr; Public Route Table (0.0.0.0/0)</div>
+        <div class="tier">
+          <div class="subnet public">
+            <h3>Public Subnet (10.0.1.0/24)</h3>
+            <div class="node">Amazon EC2 Web Server</div>
+            <p><small>Security Group: Inbound HTTP (80), HTTPS (443), SSH (22)</small></p>
+          </div>
+          <div class="subnet private">
+            <h3>Private Subnet (10.0.2.0/24)</h3>
+            <div class="node">Amazon RDS (MySQL / PostgreSQL)</div>
+            <p><small>Security Group: Inbound Port 3306 ONLY from EC2 SG</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Key Networking & Database Concepts</h2>
+      <ul>
+        <li><b>Amazon VPC (10.0.0.0/16):</b> Isolated virtual network environment in AWS Cloud.</li>
+        <li><b>Public vs. Private Subnets:</b> Public subnet connects to Internet Gateway for web traffic; Private subnet isolates Amazon RDS from direct internet access.</li>
+        <li><b>Route Tables:</b> Direct network traffic between subnets and the Internet Gateway.</li>
+        <li><b>Security Groups:</b> Stateful firewalls restricting RDS database access strictly to the EC2 application tier.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
